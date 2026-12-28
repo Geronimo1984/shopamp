@@ -432,6 +432,7 @@ final class ShopStore: ObservableObject {
                 self?.toggle(\.groupByCategory)
             },
             MenuAction(title: "Сменить скин…") { [weak self] in self?.isChoosingSkin = true },
+            MenuAction(title: "Сохранить копию в файл…") { [weak self] in self?.shareBackup() },
             MenuAction(title: "Справка") { [weak self] in self?.showHelp = true },
             MenuAction(title: "Очистить список", destructive: true) { [weak self] in self?.clearAll() },
         ])

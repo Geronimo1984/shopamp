@@ -125,6 +125,16 @@ enum SelfTest {
         }
         check("переименование сохраняет отдел", store.category("Огурцы маринованные") == .canned, "\(store.category("Огурцы маринованные"))")
 
+        // копия в файл читается обратно без потерь
+        if let url = try? store.makeBackupFile(), let data = try? Data(contentsOf: url),
+           let copy = try? JSONDecoder().decode(SavedState.self, from: data) {
+            check("копия: список и карточки на месте", copy.items.map(\.name) == store.state.items.map(\.name)
+                  && Set(copy.memory.keys) == Set(store.state.memory.keys) && copy.dishes.count == store.state.dishes.count)
+            print("BACKUP \(url.path)")
+        } else {
+            check("копия создаётся", false)
+        }
+
         print(failed == 0 ? "SELFTEST OK" : "SELFTEST FAILED: \(failed)")
     }
 
